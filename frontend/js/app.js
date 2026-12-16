@@ -49,6 +49,16 @@ async function loadSystemData() {
                 ? `${data.temperature.toFixed(1)} °C`
                 : "Nicht verfügbar";
 
+        document.getElementById("network-received").textContent =
+            formatBytes(data.network.bytes_recv);
+
+        document.getElementById("network-sent").textContent =
+            formatBytes(data.network.bytes_sent);
+
+        document.getElementById("network-detail").textContent =
+            `${formatPacketCount(data.network.packets_recv)} empfangen · ` +
+            `${formatPacketCount(data.network.packets_sent)} gesendet`;
+
         document.getElementById("cpu-cores").textContent =
             data.cpu_cores;
 
@@ -67,8 +77,21 @@ async function loadSystemData() {
 }
 
 function formatBytes(bytes) {
-    const gb = bytes / (1024 ** 3);
-    return gb.toFixed(2) + " GB";
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    let value = bytes;
+    let unitIndex = 0;
+
+    while (value >= 1024 && unitIndex < units.length - 1) {
+        value /= 1024;
+        unitIndex++;
+    }
+
+    const decimals = unitIndex === 0 ? 0 : 2;
+    return `${value.toFixed(decimals)} ${units[unitIndex]}`;
+}
+
+function formatPacketCount(packets) {
+    return new Intl.NumberFormat("de-DE").format(packets);
 }
 
 // Erste Aktualisierung
