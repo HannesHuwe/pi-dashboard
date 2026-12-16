@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PiControl – Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">P</span>
+                <span>PiControl</span>
+            </div>
+
+            <nav>
+                <div class="nav-label">ÜBERSICHT</div>
+                <a href="#" class="nav-item active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <div class="nav-label">SYSTEM</div>
+                <a href="#" class="nav-item">
+                    <span>◈</span> System
+                </a>
+                <a href="#" class="nav-item">
+                    <span>▤</span> Speicher
+                </a>
+                <a href="#" class="nav-item">
+                    <span>⚙</span> Einstellungen
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Raspberry Pi verbunden
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Willkommen bei PiControl</p>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span id="connection-status">Verbinde...</span>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <h2>Systemübersicht</h2>
+                    <p>Hier findest du den aktuellen Status deines Raspberry Pi.</p>
+                </div>
+                <div class="hostname" id="hostname">Raspberry Pi</div>
+            </section>
+
+            <!-- System Cards -->
+            <section class="stats-grid">
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>CPU-Auslastung</span>
+                        <span class="card-icon">◈</span>
+                    </div>
+                    <div class="card-value" id="cpu-value">-- %</div>
+                    <div class="progress">
+                        <div class="progress-bar blue" id="cpu-bar"></div>
+                    </div>
+                    <div class="card-footer">Prozessor-Auslastung</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>Arbeitsspeicher</span>
+                        <span class="card-icon">▤</span>
+                    </div>
+                    <div class="card-value" id="ram-value">-- %</div>
+                    <div class="progress">
+                        <div class="progress-bar purple" id="ram-bar"></div>
+                    </div>
+                    <div class="card-footer" id="ram-detail">Wird geladen...</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>Speicherplatz</span>
+                        <span class="card-icon">▣</span>
+                    </div>
+                    <div class="card-value" id="disk-value">-- %</div>
+                    <div class="progress">
+                        <div class="progress-bar green" id="disk-bar"></div>
+                    </div>
+                    <div class="card-footer" id="disk-detail">Wird geladen...</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>CPU-Temperatur</span>
+                        <span class="card-icon">♨</span>
+                    </div>
+                    <div class="card-value" id="temp-value">-- °C</div>
+                    <div class="card-footer">Aktuelle Prozessortemperatur</div>
+                </div>
+
+            </section>
+
+            <!-- System Information -->
+            <section class="info-card">
+                <div class="section-header">
+                    <h2>Systeminformationen</h2>
+                    <span class="live-label">LIVE</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span>Hostname</span>
+                        <strong id="info-hostname">--</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>CPU-Kerne</span>
+                        <strong id="cpu-cores">--</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Betriebssystem</span>
+                        <strong id="platform">--</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Letzte Aktualisierung</span>
+                        <strong id="last-update">--</strong>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                PiControl · Raspberry Pi 5 · Version 1.0
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

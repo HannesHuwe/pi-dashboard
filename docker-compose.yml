@@ -1,0 +1,12 @@
+
+services:
+  dashboard:
+    build: .
+    container_name: picontrol
+    restart: unless-stopped
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - /sys/class/thermal:/sys/class/thermal:ro
