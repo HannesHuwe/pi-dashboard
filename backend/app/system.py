@@ -6,7 +6,6 @@ import psutil
 def get_system_info():
     memory = psutil.virtual_memory()
     disk = psutil.disk_usage("/")
-    network = psutil.net_io_counters()
 
     return {
         "hostname": platform.node(),
@@ -22,12 +21,6 @@ def get_system_info():
             "total": disk.total,
             "used": disk.used,
             "percent": disk.percent,
-        },
-        "network": {
-            "bytes_sent": network.bytes_sent,
-            "bytes_recv": network.bytes_recv,
-            "packets_sent": network.packets_sent,
-            "packets_recv": network.packets_recv,
         },
         "temperature": get_temperature(),
     }
